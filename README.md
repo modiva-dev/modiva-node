@@ -1,7 +1,7 @@
 # @modiva/node
 
 Official Node.js / TypeScript SDK for the [Modiva API](https://modiva.ai) — one
-typed client for 94 social & ads integrations. Auth, retries, pagination,
+typed client for social media, ads and CRM integrations. Auth, retries, pagination,
 idempotency and the full tool surface, already handled.
 
 ```bash
@@ -19,7 +19,30 @@ import { Modiva } from "@modiva/node";
 const modiva = new Modiva(); // or new Modiva({ apiKey: "mk_..." })
 ```
 
-## Quickstart
+## Discover connected tools without publishing
+
+Set `MODIVA_API_KEY` in your environment and use a key with `social:read` access.
+This example lists available Instagram tools using their MCP names. It does not
+publish anything or print account data.
+
+```ts
+import { Modiva } from "@modiva/node";
+
+const client = new Modiva();
+const tools = await client.tools.list();
+for (const tool of tools) {
+  if (tool.integrationSlug === "instagram") {
+    console.log(`${tool.integrationSlug}__${tool.toolName}`);
+  }
+}
+```
+
+If you see `instagram__accounts_get`, you can read the connected profile using
+the [equivalent JSON-RPC request](https://modiva.ai/tools/mcp-request-builder#instagram).
+An empty list can mean that Instagram is not connected or the key cannot access it.
+The [Node.js SDK guide](https://modiva.ai/sdks/node) covers installation and setup.
+
+## Publishing example
 
 ```ts
 // List connected accounts
